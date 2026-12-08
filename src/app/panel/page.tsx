@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ChangePasswordSection } from "@/components/ChangePasswordSection";
 import { LogoutButton } from "@/components/LogoutButton";
 import { UtecFooter } from "@/components/UtecFooter";
 import { UtecHeader } from "@/components/UtecHeader";
@@ -81,6 +82,8 @@ async function PanelSessionView() {
               </div>
             </dl>
           </div>
+
+          <ChangePasswordSection />
         </div>
       </main>
     </>

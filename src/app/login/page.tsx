@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { LoginForm } from "@/components/LoginForm";
+import { LoginNotice } from "@/components/LoginNotice";
 import { UtecFooter } from "@/components/UtecFooter";
 import { UtecHeader } from "@/components/UtecHeader";
 
@@ -22,6 +24,10 @@ export default function LoginPage() {
                 Iniciar sesión
               </h1>
             </div>
+
+            <Suspense fallback={null}>
+              <LoginNotice />
+            </Suspense>
 
             <LoginForm />
           </div>
