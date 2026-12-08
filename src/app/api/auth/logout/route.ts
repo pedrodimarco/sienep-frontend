@@ -1,9 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
-  AUTH_NAME_COOKIE,
   AUTH_TOKEN_COOKIE,
-  getAuthCookieOptions,
+  clearAuthCookies,
   getBackendApiUrl,
 } from "@/lib/auth/session";
 
@@ -25,9 +24,5 @@ export async function POST() {
     }
   }
 
-  const response = NextResponse.json({ ok: true });
-  response.cookies.set(AUTH_TOKEN_COOKIE, "", getAuthCookieOptions(0));
-  response.cookies.set(AUTH_NAME_COOKIE, "", getAuthCookieOptions(0));
-
-  return response;
+  return clearAuthCookies(NextResponse.json({ ok: true }));
 }

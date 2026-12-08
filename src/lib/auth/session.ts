@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import { cookies } from "next/headers";
+import type { NextResponse } from "next/server";
 import { decodeJwtPayload, isTokenUnexpired } from "./jwt";
 
 export const AUTH_TOKEN_COOKIE = "sienep_token";
@@ -26,6 +27,12 @@ export function getAuthCookieOptions(maxAge: number) {
     secure: process.env.NODE_ENV === "production",
     maxAge,
   };
+}
+
+export function clearAuthCookies(response: NextResponse): NextResponse {
+  response.cookies.set(AUTH_TOKEN_COOKIE, "", getAuthCookieOptions(0));
+  response.cookies.set(AUTH_NAME_COOKIE, "", getAuthCookieOptions(0));
+  return response;
 }
 
 export async function getSession(): Promise<SessionUser | null> {
