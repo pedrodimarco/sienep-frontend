@@ -1,19 +1,26 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export function LogoutButton() {
-  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const isLoggingOutRef = useRef(false);
 
   async function handleLogout() {
+    if (isLoggingOutRef.current) {
+      return;
+    }
+
+    isLoggingOutRef.current = true;
     setIsLoading(true);
+
     try {
       await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      // Aunque falle la red, forzamos la salida hacia /login.
     } finally {
-      router.push("/login");
-      router.refresh();
+      // Navegación completa para purgar cualquier caché privado en cliente de Next.js.
+      window.location.replace("/login");
     }
   }
 
