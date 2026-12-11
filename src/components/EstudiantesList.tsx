@@ -15,6 +15,16 @@ interface ErrorPayload {
   message?: string;
 }
 
+function formatCedula(value: string): string {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length < 6 || digits.length > 8) {
+    return value;
+  }
+  const body = digits.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const checkDigit = digits.slice(-1);
+  return `${body}-${checkDigit}`;
+}
+
 export function EstudiantesList() {
   const [searchInput, setSearchInput] = useState("");
   const [activeQuery, setActiveQuery] = useState("");
@@ -222,7 +232,7 @@ export function EstudiantesList() {
                         {estudiante.nombre} {estudiante.apellido}
                       </td>
                       <td className="px-6 py-4 tabular-nums text-utec-muted">
-                        {estudiante.cedula}
+                        {formatCedula(estudiante.cedula)}
                       </td>
                       <td className="px-6 py-4 text-utec-muted">
                         {estudiante.email}
