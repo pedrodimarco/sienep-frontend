@@ -26,6 +26,7 @@ const PANEL_NAV_ITEMS: NavItem[] = [
     label: "Mi ficha",
     href: "/panel/mi-ficha",
     roles: ["ESTUDIANTE"],
+    ready: true,
   },
   {
     label: "Instancias",
