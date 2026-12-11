@@ -10,6 +10,7 @@ interface NavItem {
   href: string;
   roles?: AppRole[];
   exact?: boolean;
+  alignEnd?: boolean;
   /** Se habilita como enlace navegable cuando el módulo correspondiente existe. */
   ready?: boolean;
 }
@@ -64,6 +65,7 @@ const PANEL_NAV_ITEMS: NavItem[] = [
     label: "Mi cuenta",
     href: "/panel",
     exact: true,
+    alignEnd: true,
     ready: true,
   },
 ];
@@ -99,9 +101,10 @@ export function PanelNav({ roles }: PanelNavProps) {
       aria-label="Navegación del panel"
       className="w-full border-b border-utec-border bg-utec-surface"
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-6 sm:px-10">
+      <div className="mx-auto flex max-w-6xl items-center gap-6 overflow-x-auto px-6 sm:px-10">
         {visibleItems.map((item) => {
           const active = Boolean(item.ready) && isItemActive(pathname, item);
+          const alignmentClass = item.alignEnd ? "sm:ml-auto" : "";
 
           if (!item.ready) {
             return (
@@ -109,7 +112,7 @@ export function PanelNav({ roles }: PanelNavProps) {
                 key={item.href}
                 aria-disabled="true"
                 title="Próximamente"
-                className="shrink-0 cursor-not-allowed border-b-2 border-transparent px-3.5 py-3 text-xs font-medium tracking-[0.04em] text-neutral-400 select-none"
+                className={`shrink-0 cursor-not-allowed border-b-2 border-transparent py-3.5 text-xs font-medium tracking-[0.04em] text-neutral-400 select-none ${alignmentClass}`}
               >
                 {item.label}
               </span>
@@ -121,9 +124,9 @@ export function PanelNav({ roles }: PanelNavProps) {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`shrink-0 border-b-2 px-3.5 py-3 text-xs font-medium tracking-[0.04em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-utec-cyan ${
+              className={`shrink-0 border-b-2 py-3.5 text-xs font-medium tracking-[0.04em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-utec-cyan ${alignmentClass} ${
                 active
-                  ? "border-utec-cyan bg-white text-black"
+                  ? "border-utec-cyan text-black"
                   : "border-transparent text-utec-muted hover:text-black"
               }`}
             >

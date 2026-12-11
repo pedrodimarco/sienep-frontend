@@ -37,7 +37,7 @@ function PanelChromeFallback() {
       <UtecHeader logoHref="/panel" />
       <div
         aria-hidden="true"
-        className="h-[42px] w-full border-b border-utec-border bg-utec-surface"
+        className="h-[46px] w-full border-b border-utec-border bg-utec-surface"
       />
     </>
   );
@@ -50,8 +50,8 @@ export default function PanelLayout({ children }: { children: ReactNode }) {
         <PanelChrome />
       </Suspense>
 
-      <main className="flex-1 bg-[radial-gradient(circle_at_top,_#e5f6fd_0%,_#ffffff_45%)] px-6 py-10 sm:px-10">
-        <div className="mx-auto w-full max-w-6xl">{children}</div>
+      <main className="flex-1 bg-[radial-gradient(circle_at_top,_#e5f6fd_0%,_#ffffff_45%)] py-10">
+        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">{children}</div>
       </main>
 
       <UtecFooter />
