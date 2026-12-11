@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
+import { formatCedula } from "@/lib/formatters";
 
 interface EstudianteItem {
   id: number;
@@ -13,16 +15,6 @@ interface EstudianteItem {
 
 interface ErrorPayload {
   message?: string;
-}
-
-function formatCedula(value: string): string {
-  const digits = value.replace(/\D/g, "");
-  if (digits.length < 6 || digits.length > 8) {
-    return value;
-  }
-  const body = digits.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  const checkDigit = digits.slice(-1);
-  return `${body}-${checkDigit}`;
 }
 
 export function EstudiantesList() {
@@ -220,6 +212,9 @@ export function EstudiantesList() {
                     <th scope="col" className="px-6 py-3.5">
                       Sede
                     </th>
+                    <th scope="col" className="px-6 py-3.5 text-right">
+                      Ficha
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-utec-border">
@@ -229,7 +224,12 @@ export function EstudiantesList() {
                       className="transition-colors hover:bg-utec-cyan-soft/35"
                     >
                       <td className="px-6 py-4 font-medium text-black">
-                        {estudiante.nombre} {estudiante.apellido}
+                        <Link
+                          href={`/panel/estudiantes/${estudiante.id}`}
+                          className="transition-colors hover:text-utec-cyan-hover"
+                        >
+                          {estudiante.nombre} {estudiante.apellido}
+                        </Link>
                       </td>
                       <td className="px-6 py-4 tabular-nums text-utec-muted">
                         {formatCedula(estudiante.cedula)}
@@ -239,6 +239,14 @@ export function EstudiantesList() {
                       </td>
                       <td className="px-6 py-4 text-utec-muted">
                         {estudiante.sede?.trim() || "—"}
+                      </td>
+                      <td className="px-6 py-4 text-right">
+                        <Link
+                          href={`/panel/estudiantes/${estudiante.id}`}
+                          className="text-xs font-medium tracking-[0.06em] text-utec-cyan-hover uppercase transition-colors hover:text-black"
+                        >
+                          Ver ficha
+                        </Link>
                       </td>
                     </tr>
                   ))}
